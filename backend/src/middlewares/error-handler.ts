@@ -1,4 +1,3 @@
-
 import { Request, Response, NextFunction } from 'express';
 
 interface AppError extends Error {
@@ -7,9 +6,9 @@ interface AppError extends Error {
 
 const errorHandler = (
   error: AppError,
-  req: Request,
+  _req: Request,
   res: Response,
-  next: NextFunction,
+  _next: NextFunction,
 ) => {
   const { statusCode = 500, message } = error;
 

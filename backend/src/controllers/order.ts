@@ -1,10 +1,9 @@
-
 import { Request, Response, NextFunction } from 'express';
 import { randomUUID } from 'crypto';
 import Product from '../models/product';
 import { BadRequestError } from '../errors';
 
-export const createOrder = (
+const createOrder = (
   req: Request,
   res: Response,
   next: NextFunction,
@@ -37,3 +36,5 @@ export const createOrder = (
     })
     .catch(next);
 };
+
+export default createOrder;

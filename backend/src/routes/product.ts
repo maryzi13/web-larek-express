@@ -1,4 +1,3 @@
-
 import { Router } from 'express';
 import { celebrate, Segments } from 'celebrate';
 import { getProducts, createProduct } from '../controllers/product';

@@ -1,27 +1,3 @@
-
-export class BadRequestError extends Error {
-  statusCode: number;
-
-  constructor(message: string) {
-    super(message);
-    this.statusCode = 400;
-  }
-}
-
-export class NotFoundError extends Error {
-  statusCode: number;
-
-  constructor(message: string) {
-    super(message);
-    this.statusCode = 404;
-  }
-}
-
-export class ConflictError extends Error {
-  statusCode: number;
-
-  constructor(message: string) {
-    super(message);
-    this.statusCode = 409;
-  }
-}
+export { default as BadRequestError } from './bad-request';
+export { default as NotFoundError } from './not-found';
+export { default as ConflictError } from './conflict';

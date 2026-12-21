@@ -1,19 +1,20 @@
-
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import path from 'path';
+import { errors } from 'celebrate';
 import config from './config';
 import productRouter from './routes/product';
 import errorHandler from './middlewares/error-handler';
-import path from 'path';
 import notFound from './middlewares/not-found';
-import { errors } from 'celebrate';
 import orderRouter from './routes/order';
 import { requestLogger, errorLogger } from './middlewares/logger';
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: config.ORIGIN_ALLOW,
+}));
 app.use(express.json());
 app.use(requestLogger);
 app.use(express.static(path.join(__dirname, 'public')));

@@ -1,10 +1,9 @@
-
 import { Request, Response, NextFunction } from 'express';
 import Product from '../models/product';
 import { ConflictError } from '../errors';
 
 export const getProducts = (
-  req: Request,
+  _req: Request,
   res: Response,
   next: NextFunction,
 ) => {
@@ -17,7 +16,6 @@ export const getProducts = (
     })
     .catch(next);
 };
-
 
 export const createProduct = (
   req: Request,
@@ -37,4 +35,3 @@ export const createProduct = (
       next(error);
     });
 };
-
